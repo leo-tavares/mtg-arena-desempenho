@@ -33,3 +33,4 @@ __pycache__/
 .ruff_cache/
 .venv/
 *.tmp
+/dados/mtgjson/

@@ -29,6 +29,17 @@ Com Python 3.10 ou superior instalado, dê dois cliques no arquivo desejado na p
 - **`atualizar.cmd`** importa os logs disponíveis uma única vez e gera o arquivo `painel.html`. Abra esse arquivo para consultar os resultados sem iniciar um servidor.
 - **`acompanhar.cmd`** mantém o coletor em execução em uma janela de terminal. Ele verifica os logs a cada 15 segundos e atualiza os arquivos de saída quando encontra novos dados. Pressione `Ctrl+C` nessa janela para encerrar a coleta.
 
+## Catálogo local do MTGJSON
+
+Execute **`atualizar_catalogo.cmd`** para baixar o catálogo completo de cartas e coleções em **`dados/mtgjson/AllPrintings.sqlite`**. Execute o mesmo atalho para verificar atualizações. Ele compara o SHA-256 da cópia local com o oficial e só substitui o catálogo após validar o novo arquivo. Se o arquivo estiver em uso e o Windows bloquear a troca, feche a consulta e execute o atalho novamente.
+
+O catálogo é opcional e independente de `desempenho.sqlite`. Para consultar os dois na mesma conexão, abra o banco de desempenho a partir da raiz do projeto e execute:
+
+```sql
+ATTACH DATABASE 'dados/mtgjson/AllPrintings.sqlite' AS mtgjson;
+SELECT name FROM mtgjson.sets LIMIT 10;
+```
+
 ## 🤝 Contribua com o projeto
 
 Corrigiu um bug, criou uma estatística para o painel ou deixou uma instrução mais clara? Sua contribuição é bem-vinda! Faça um fork do projeto, envie sua alteração para uma branch do seu fork e [abra um pull request](https://github.com/leo-tavares/mtg-arena-desempenho/compare). Na descrição, conte o que mudou e como conferir o resultado. 🎴
