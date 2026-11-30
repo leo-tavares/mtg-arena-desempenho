@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import arena_paths
+from mtg_tracker import arena_paths
 
 
 class ArenaPathsTests(unittest.TestCase):

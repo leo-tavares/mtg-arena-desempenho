@@ -2,19 +2,16 @@ import json
 import os
 from pathlib import Path
 import sqlite3
-import sys
 import tempfile
 import threading
 import unittest
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import analytics
-import server
-import telemetry
-from tracker import Store, result_for
+from mtg_tracker import analytics
+from mtg_tracker import server
+from mtg_tracker import telemetry
+from mtg_tracker.tracker import Store, result_for
 
 class Fixture(unittest.TestCase):
     def setUp(self):
@@ -466,13 +463,13 @@ class EvolutionTests(Fixture):
             analytics.save_tags(self.store.db, "missing", [])
         from unittest.mock import patch
 
-        with patch("telemetry.catalog_candidates", return_value=[]):
+        with patch("mtg_tracker.telemetry.catalog_candidates", return_value=[]):
             self.assertFalse(telemetry.enrich_cards(self.store.db)["available"])
         data = analytics.dataset(self.store.db)
         self.assertEqual(data["decks"][0]["color_coverage"]["missing"], 3)
 
     def test_export_does_not_execute_untrusted_deck_names(self):
-        from painel import render_document
+        from mtg_tracker.painel import render_document
 
         self.store.import_file(
             self.log(self.one_match(name="Deck </script><script>alert(1)</script>"))

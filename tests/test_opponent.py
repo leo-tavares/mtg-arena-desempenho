@@ -5,8 +5,8 @@ from contextlib import closing
 from unittest.mock import patch
 
 from test_evolution import Fixture
-import analytics
-from opponent import ObservedGame, rebuild
+from mtg_tracker import analytics
+from mtg_tracker.opponent import ObservedGame, rebuild
 
 
 def resolver(cid):
@@ -246,7 +246,7 @@ class ObservationIntegrationTests(Fixture):
             """
             )
             db.commit()
-        with patch("telemetry.catalog_candidates", return_value=[catalog]):
+        with patch("mtg_tracker.telemetry.catalog_candidates", return_value=[catalog]):
             self.store.export(self.folder)
         export = json.loads((self.folder / "partidas.json").read_text(encoding="utf-8"))
         self.assertEqual(export[0]["games"][0]["opponent_cards"][0]["min_copies"], 2)

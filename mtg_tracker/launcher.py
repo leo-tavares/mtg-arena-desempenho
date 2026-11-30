@@ -6,9 +6,9 @@ import sys
 
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     subprocess.Popen(
-        [sys.executable, str(root / "server.py"), "--open"],
+        [sys.executable, "-m", "mtg_tracker.server", "--open"],
         cwd=root,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )

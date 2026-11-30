@@ -1,6 +1,7 @@
 @echo off
 setlocal
-if exist "%~dp0config_local.cmd" call "%~dp0config_local.cmd"
+cd /d "%~dp0.." || exit /b 1
+if exist "%~dp0..\config_local.cmd" call "%~dp0..\config_local.cmd"
 where py >nul 2>nul
 if errorlevel 1 goto check_python
 py -3 -c "import sys; sys.exit(sys.version_info < (3, 10))" >nul 2>nul

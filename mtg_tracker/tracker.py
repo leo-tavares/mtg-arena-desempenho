@@ -8,16 +8,16 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
-from painel import render_dashboard
-import telemetry
-import analytics
-import opponent
-import arena_paths
+from .painel import render_dashboard
+from . import telemetry
+from . import analytics
+from . import opponent
+from . import arena_paths
 import re
 import sqlite3
 import time
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 LOCAL_TZ = timezone(timedelta(hours=-3))
 MATCH_RE = re.compile(r"Connecting to matchId ([0-9a-f-]{36})", re.I)
 DATE_RE = re.compile(r"(\d{1,2}/\d{1,2}/\d{4} \d{1,2}:\d{2}:\d{2}(?: [AP]M)?)")

@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import unittest
 
-import analytics
+from mtg_tracker import analytics
 from test_evolution import Fixture
 
 

@@ -8,8 +8,8 @@ import sqlite3
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-import opponent
-import arena_paths
+from . import opponent
+from . import arena_paths
 
 
 def utc_now():

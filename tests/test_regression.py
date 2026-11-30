@@ -1,15 +1,9 @@
-import importlib.util
 import json
-import sys
 from pathlib import Path
 import tempfile
 import unittest
 
-SOURCE = Path(__file__).resolve().parents[1] / "tracker.py"
-sys.path.insert(0, str(SOURCE.parent))
-spec = importlib.util.spec_from_file_location("tracker", SOURCE)
-tracker = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(tracker)
+from mtg_tracker import tracker
 
 
 class TrackerTests(unittest.TestCase):

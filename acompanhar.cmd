@@ -1,3 +1,3 @@
 @echo off
-call "%~dp0python_local.cmd" "%~dp0tracker.py" --watch
+call "%~dp0scripts\python_local.cmd" -m mtg_tracker.tracker --watch
 pause

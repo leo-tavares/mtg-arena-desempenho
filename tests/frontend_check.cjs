@@ -4,7 +4,7 @@ const vm = require("vm");
 const assert = require("assert");
 
 const data = JSON.parse(fs.readFileSync(0, "utf8"));
-const template = fs.readFileSync("app.html", "utf8");
+const template = fs.readFileSync("web/app.html", "utf8");
 const elements = new Map();
 let document;
 
@@ -40,7 +40,7 @@ const context = {
   navigator: {}, setInterval() {}, clearInterval() {}, setTimeout() {},
   fetch() { throw new Error("A consulta estática não deve acessar a rede"); },
 };
-vm.runInNewContext(fs.readFileSync("app.js", "utf8"), context);
+vm.runInNewContext(fs.readFileSync("web/app.js", "utf8"), context);
 const el = (id) => elements.get(id);
 
 async function main() {

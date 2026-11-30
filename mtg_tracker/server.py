@@ -13,11 +13,11 @@ from urllib.parse import parse_qs, urlsplit
 from urllib.request import urlopen
 import webbrowser
 
-from analytics import dataset, read_db, save_tags
-from painel import render_document
-from tracker import Store, default_paths
+from .analytics import dataset, read_db, save_tags
+from .painel import render_document
+from .tracker import Store, default_paths
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 APP_ID = "mtg-performance-local"
 
 

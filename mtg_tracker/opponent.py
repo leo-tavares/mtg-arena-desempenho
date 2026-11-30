@@ -6,7 +6,7 @@ import hashlib
 import json
 import re
 import sqlite3
-import arena_paths
+from . import arena_paths
 
 ALGORITHM_VERSION = 1
 CARD_TYPES = {"GameObjectType_Card", "GameObjectType_SplitCard", "GameObjectType_RevealedCard"}
