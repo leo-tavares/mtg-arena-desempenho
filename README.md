@@ -9,6 +9,14 @@
 - Cópia da lista de cartas do próprio deck e exportação das partidas filtradas em CSV.
 - Painel local no navegador e versão HTML para consulta e filtragem sem servidor.
 
+## Primeiro uso no Windows
+
+1. No computador onde você joga MTG Arena, instale o [Python para Windows](https://www.python.org/downloads/windows/) se ainda não tiver a versão 3.10 ou superior.
+2. No Arena, abra **Opções → Conta**, ative **Logs detalhados** e reinicie o jogo.
+3. Nesta página do GitHub, clique em **Code → Download ZIP**. No Windows, clique com o botão direito no ZIP baixado e escolha **Extrair tudo**.
+4. Abra a pasta extraída e dê dois cliques em **`abrir_tabela.cmd`**. O painel de desempenho abrirá no navegador.
+5. Jogue uma partida até o fim. Aguarde o próximo ciclo de coleta (até 15 segundos) e consulte o histórico no painel. Ao terminar, clique em **Encerrar coleta**.
+
 ## Atalhos do Windows
 
 Com Python 3.10 ou superior instalado, dê dois cliques no arquivo desejado na pasta do projeto.
