@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#151715" />
+    <title>Meu desempenho · MTG Arena</title>
+    <style>
+      /*__CSS__*/
+    </style>
+  </head>
+  <body>
+    <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-overview" viewBox="0 0 24 24">
+          <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+        </symbol>
+        <symbol id="i-matches" viewBox="0 0 24 24">
+          <path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01" />
+        </symbol>
+        <symbol id="i-decks" viewBox="0 0 24 24">
+          <rect x="7" y="3" width="13" height="17" rx="2" />
+          <path d="M4 7H3v14h13v-1M11 8h5M11 12h5" />
+        </symbol>
+        <symbol id="i-evolution" viewBox="0 0 24 24">
+          <path d="M4 3v17h17M8 15l4-5 4 2 5-7" />
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+          <path d="M20 7a9 9 0 1 0 .5 9M20 3v5h-5" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></symbol>
+        <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6" /></symbol>
+      </defs>
+    </svg>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
+    <button
+      id="nav-backdrop"
+      class="nav-backdrop"
+      aria-label="Fechar menu"
+      tabindex="-1"
+      hidden
+    ></button>
+    <aside id="sidebar" class="sidebar" aria-label="Menu principal">
+      <div class="brand">
+        <svg class="brand-mark icon" aria-hidden="true"><use href="#i-decks" /></svg>
+        <div>
+          <span class="brand-name">Arena</span><span class="brand-description">Meu desempenho</span>
+        </div>
+        <button id="close-menu" class="icon-button mobile-only" aria-label="Fechar menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <nav id="app-nav" aria-label="Visualizações">
+        <button type="button" data-view="overview" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#i-overview" /></svg>Visão geral
+        </button>
+        <button type="button" data-view="matches">
+          <svg class="icon" aria-hidden="true"><use href="#i-matches" /></svg>Partidas
+        </button>
+        <button type="button" data-view="decks">
+          <svg class="icon" aria-hidden="true"><use href="#i-decks" /></svg>Decks
+        </button>
+        <button type="button" data-view="evolution">
+          <svg class="icon" aria-hidden="true"><use href="#i-evolution" /></svg>Evolução
+        </button>
+      </nav>
+      <div class="collection">
+        <p class="collection-heading">
+          <span id="status-dot" class="status-dot" aria-hidden="true"></span
+          ><span id="live-label">Dados locais</span>
+        </p>
+        <p id="collection-status" class="small muted" aria-live="polite">Consultando a base…</p>
+        <button id="stop" class="stop-button" type="button" hidden>Encerrar coleta</button>
+      </div>
+    </aside>
+    <main id="main-content" tabindex="-1">
+      <header class="page-header">
+        <div class="page-heading">
+          <button
+            id="open-menu"
+            class="icon-button mobile-only"
+            aria-label="Abrir menu"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+          <div>
+            <h1 id="page-title" tabindex="-1">Visão geral</h1>
+            <p id="page-description" class="muted">Um olhar sobre as suas partidas.</p>
+          </div>
+        </div>
+        <button id="refresh" class="refresh-button" type="button" aria-label="Atualizar">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg><span>Atualizar</span>
+        </button>
+      </header>
+      <p id="error" class="error-message" role="alert" hidden></p>
+      <section class="filters" aria-label="Filtros de desempenho">
+        <div class="primary-filters">
+          <fieldset class="period-filter">
+            <legend>Período</legend>
+            <div>
+              <label class="sr-only" for="f-from">De</label><input id="f-from" type="date" /><span
+                aria-hidden="true"
+                >a</span
+              ><label class="sr-only" for="f-to">Até</label><input id="f-to" type="date" />
+            </div>
+          </fieldset>
+          <label
+            >Deck<select id="f-deck">
+              <option value="">Todos</option>
+            </select></label
+          >
+          <label
+            >Modalidade<select id="f-event">
+              <option value="">Todas</option>
+            </select></label
+          >
+          <label
+            >Resultado<select id="f-result">
+              <option value="">Todos</option>
+              <option value="known">Confirmados</option>
+              <option value="win">Vitórias</option>
+              <option value="loss">Derrotas</option>
+              <option value="draw">Empates</option>
+              <option value="unknown">Sem resultado</option>
+            </select></label
+          >
+          <button id="clear" class="text-button clear-filters" type="button">Limpar filtros</button>
+        </div>
+        <details id="advanced-filters" class="advanced-filters">
+          <summary>
+            <svg class="icon" aria-hidden="true"><use href="#i-filter" /></svg>Mais filtros
+            <span id="advanced-count" class="count" hidden>0</span>
+          </summary>
+          <div class="advanced-grid">
+            <label
+              >Versão<select id="f-version">
+                <option value="">Todas</option>
+              </select></label
+            ><label
+              >Tag<select id="f-tag">
+                <option value="">Todas</option>
+              </select></label
+            ><label
+              >Formato<select id="f-format">
+                <option value="">Todos</option>
+              </select></label
+            >
+            <label
+              >Série<select id="f-best_of">
+                <option value="">Todas</option>
+                <option value="1">BO1</option>
+                <option value="3">BO3</option>
+                <option value="5">BO5</option>
+                <option value="unknown">Não identificada</option>
+              </select></label
+            >
+            <label
+              >Ranqueada<select id="f-ranked">
+                <option value="">Todas</option>
+                <option value="1">Sim</option>
+                <option value="0">Não</option>
+                <option value="unknown">Não identificada</option>
+              </select></label
+            ><label
+              >Temporada<select id="f-season">
+                <option value="">Todas</option>
+              </select></label
+            >
+          </div>
+        </details>
+      </section>
+      <section id="tab-overview" aria-label="Visão geral">
+        <div id="stats" class="overview-metrics" aria-label="Resumo filtrado"></div>
+        <p id="sample-note" class="sample-note small muted"></p>
+        <div class="section-head">
+          <h2>Últimas partidas</h2>
+          <button class="text-button" type="button" data-view="matches">
+            Ver histórico <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </button>
+        </div>
+        <div id="recent-matches" class="recent-matches"></div>
+        <p id="recent-count" class="small muted recent-count"></p>
+      </section>
+      <section id="tab-matches" aria-labelledby="matches-title" hidden>
+        <div class="section-head">
+          <div>
+            <h2 id="matches-title">Histórico de partidas</h2>
+            <p id="match-summary" class="small muted"></p>
+          </div>
+          <div class="report-actions">
+            <span id="match-count" class="small muted" aria-live="polite"></span
+            ><button id="report-open" type="button">Ver extrato</button>
+          </div>
+        </div>
+        <div class="table-wrap match-table-wrap">
+          <table class="match-table">
+            <thead>
+              <tr>
+                <th scope="col">Data e hora</th>
+                <th scope="col">Deck</th>
+                <th scope="col">Tipo de partida</th>
+                <th scope="col">Oponente</th>
+                <th scope="col">Resultado</th>
+                <th scope="col">Placar</th>
+                <th scope="col">Duração</th>
+                <th scope="col"><span class="sr-only">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody id="matches"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="page-label" class="small muted"></span>
+          <div>
+            <button id="previous" type="button">Anterior</button
+            ><button id="next" type="button">Próxima</button>
+          </div>
+        </div>
+        <details class="analysis-section">
+          <summary>Contexto dos jogos</summary>
+          <p class="small muted">
+            Indicadores por jogo individual. Um confronto BO3 pode conter vários jogos.
+          </p>
+          <div id="context" class="context-metrics"></div>
+          <div class="table-wrap">
+            <table>
+              <caption>
+                Resultados por mulligans próprios
+              </caption>
+              <thead>
+                <tr>
+                  <th>Mulligans</th>
+                  <th>Jogos com resultado</th>
+                  <th>V</th>
+                  <th>D</th>
+                  <th>Taxa de vitória</th>
+                </tr>
+              </thead>
+              <tbody id="mulligans"></tbody>
+            </table>
+          </div>
+        </details>
+        <details class="analysis-section">
+          <summary>Resultados por modalidade</summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Formato</th>
+                  <th>Modalidade</th>
+                  <th>Série</th>
+                  <th>V</th>
+                  <th>D</th>
+                  <th>Empates</th>
+                  <th>Sem resultado</th>
+                  <th>Taxa de vitória</th>
+                </tr>
+              </thead>
+              <tbody id="modes"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section id="tab-decks" aria-label="Decks" hidden>
+        <div class="section-head">
+          <div>
+            <h2>Seus decks</h2>
+            <p class="small muted">
+              Desempenho na seleção atual. Abra um deck para consultar versões e listas.
+            </p>
+          </div>
+        </div>
+        <div id="decks"></div>
+      </section>
+      <section id="tab-evolution" aria-label="Evolução" hidden>
+        <div class="section-head">
+          <h2>Resultados por período</h2>
+          <label class="inline-label"
+            >Agrupar por<select id="period">
+              <option value="daily">Dia</option>
+              <option value="weekly">Semana</option>
+              <option value="seasonal">Temporada</option>
+            </select></label
+          >
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Período</th>
+                <th>Com resultado</th>
+                <th>V</th>
+                <th>D</th>
+                <th>Empates</th>
+                <th>Sem resultado</th>
+                <th>Taxa de vitória</th>
+              </tr>
+            </thead>
+            <tbody id="evolution"></tbody>
+          </table>
+        </div>
+        <h2 class="spaced">Comparação entre decks</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Deck</th>
+                <th>Com resultado</th>
+                <th>V</th>
+                <th>D</th>
+                <th>Taxa de vitória</th>
+              </tr>
+            </thead>
+            <tbody id="deck-comparison"></tbody>
+          </table>
+        </div>
+        <details id="rank-section" class="analysis-section">
+          <summary>Classificação informada pelo Arena</summary>
+          <p class="small muted">
+            Snapshots separados das partidas capturadas. Não recebem os filtros de decks.
+          </p>
+          <div id="rank"></div>
+        </details>
+      </section>
+      <footer>
+        <details>
+          <summary>Como ler os dados</summary>
+          <p>
+            Taxa de vitória = vitórias ÷ (vitórias + derrotas). Empates e resultados desconhecidos
+            ficam separados.
+          </p>
+          <p>
+            Capturado: presente no log. Derivado: calculado a partir dos registros. Não informado:
+            evidência insuficiente.
+          </p>
+          <p id="footer-mode"></p>
+        </details>
+        <span>MTG Arena · dados neste computador</span>
+      </footer>
+    </main>
+    <dialog id="details" aria-labelledby="details-title">
+      <div class="dialog-head">
+        <h2 id="details-title">Detalhes da partida</h2>
+        <button id="close-details" class="icon-button" type="button" aria-label="Fechar detalhes">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="details-body"></div>
+    </dialog>
+    <dialog id="report-dialog" aria-labelledby="report-title">
+      <div class="dialog-head">
+        <h2 id="report-title">Extrato das partidas</h2>
+        <button id="report-close" class="icon-button" type="button" aria-label="Fechar extrato">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <form id="report-form" class="report-selectors">
+        <label
+          >Nome do deck<select id="report-deck">
+            <option value="">Todos os decks</option>
+          </select></label
+        ><label
+          >Tipo de partida<select id="report-event">
+            <option value="">Todos os tipos</option>
+          </select></label
+        ><button id="report-generate" type="submit">Gerar extrato</button>
+      </form>
+      <p id="report-error" class="report-error" role="alert" hidden></p>
+      <div id="report-body"></div>
+      <div class="report-footer">
+        <button id="report-csv" type="button" disabled>Baixar CSV</button>
+      </div>
+    </dialog>
+    <script>
+      const BOOTSTRAP = /*__BOOTSTRAP__*/;
+    </script>
+    <script>
+      /*__JS__*/
+    </script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+# Dados pessoais, logs e exportações geradas pelo aplicativo.
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.csv
+*.jsonl
+*.ndjson
+*.mtga
+.env
+.env.*
+/config_local.cmd
+/partidas.json
+/resumo.json
+/historico-recuperado.json
+/painel.html
+/painel-url.txt
+/backups/
+
+# Capturas e materiais locais de desenvolvimento.
+*.jpg
+*.jpeg
+*.png
+/.agents/
+/.impeccable/
+/work/
+
+# Arquivos temporários do Python e de editores.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+*.tmp
